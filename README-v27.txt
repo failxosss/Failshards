@@ -1,0 +1,1 @@
+Removes the obsolete PvP hearts configuration section from existing config files on enable or reload. Removes legacy base-health reset on join and enable; existing player health is left untouched. Normal shard abilities and recipes are unchanged. Build with existing GitHub Actions workflow.

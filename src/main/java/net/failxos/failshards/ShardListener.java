@@ -2,9 +2,6 @@ package net.failxos.failshards;
 
 import java.util.Iterator;
 import java.util.Set;
-import org.bukkit.NamespacedKey;
-import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.Registry;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -52,22 +49,6 @@ public final class ShardListener implements Listener {
     public void onQuit(PlayerQuitEvent e) {
         manager.forget(e.getPlayer().getUniqueId());
         manager.clearModifiers(e.getPlayer());
-    }
-
-    /** One-time migration of players affected by the removed PvP heart system. */
-    void migrateLegacyHealth(Player p) {
-        NamespacedKey key = new NamespacedKey(plugin, "pvp_base_health");
-        if (!p.getPersistentDataContainer().has(key, PersistentDataType.DOUBLE)) return;
-        var attribute = Registry.ATTRIBUTE.get(NamespacedKey.minecraft("max_health"));
-        AttributeInstance health = attribute == null ? null : p.getAttribute(attribute);
-        if (health == null) return;
-        health.setBaseValue(20.0);
-        p.getPersistentDataContainer().remove(key);
-    }
-
-    @EventHandler
-    public void onLegacyHealthJoin(PlayerJoinEvent e) {
-        migrateLegacyHealth(e.getPlayer());
     }
 
     /** Keep shards on death; other items drop. */

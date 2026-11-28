@@ -68,6 +68,11 @@ public final class ShardManager {
     public void reload() {
         plugin.reloadConfig();
         FileConfiguration cfg = plugin.getConfig();
+        // Remove obsolete setting from existing installations.
+        if (cfg.isSet("pvp-hearts")) {
+            cfg.set("pvp-hearts", null);
+            plugin.saveConfig();
+        }
         String code=cfg.getString("language","en").toLowerCase(Locale.ROOT);
         if(!code.matches("[a-z]{2}" ) || plugin.getResource("lang/"+code+".yml")==null) code="en";
         java.io.File langFile=new java.io.File(plugin.getDataFolder(),"lang/"+code+".yml");
