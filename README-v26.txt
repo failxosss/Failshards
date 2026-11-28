@@ -1,0 +1,1 @@
+Removed PvP heart loss and shard maximum-health bonuses. Legacy PvP health data is reset to 20 health points once on join or enable for online players. Old config keys are ignored. Normal damage, healing and absorption abilities are unchanged. Build via existing GitHub Actions workflow.

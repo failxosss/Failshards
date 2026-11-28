@@ -1,8 +1,5 @@
 secret-totem-recipe:
   enabled: true
-pvp-hearts:
-  enabled: true
-  minimum-hearts: 1
 language: en
 prevent-shard-drop: true
 mode: INVENTORY
@@ -43,8 +40,6 @@ shards:
   health:
     name: Health Shard
     item: failshards:health_shard
-    attributes:
-    - max_health:4
   fire:
     name: Fire Shard
     item: failshards:fire_shard

@@ -15,7 +15,9 @@ public final class FailShards extends JavaPlugin {
         saveDefaultConfig();
         manager = new ShardManager(this);
         manager.reload();
-        getServer().getPluginManager().registerEvents(new ShardListener(this, manager), this);
+        ShardListener listener = new ShardListener(this, manager);
+        getServer().getPluginManager().registerEvents(listener, this);
+        for (var player : getServer().getOnlinePlayers()) listener.migrateLegacyHealth(player);
 
         abilities = new ShardAbilities(this, manager);
         getServer().getPluginManager().registerEvents(abilities, this);

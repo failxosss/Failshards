@@ -110,6 +110,8 @@ public final class ShardManager {
                         continue;
                     }
                     String attrName = parts[0].trim().toLowerCase(Locale.ROOT);
+                    // Ignore legacy maximum-health bonuses even in existing server configs.
+                    if (attrName.equals("max_health") || attrName.equals("generic.max_health")) continue;
                     Attribute attr = Registry.ATTRIBUTE.get(NamespacedKey.minecraft(attrName));
                     if (attr == null) {
                         plugin.getLogger().warning("Unknown attribute: " + attrName);
